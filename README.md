@@ -4,22 +4,24 @@
 npx skills add camerensmith/agent-skill-router
 ```
 
-Optimize skill discovery and token costs by eliminating unnecessary context.
-
-- Route tasks to relevant skills using progressive disclosure.
-- Build persistent, compact project context for new or existing repositories.
-- Maintain routing instructions in `README.md`, `CLAUDE.md`, `AGENTS.md` and configured agent docs.
-- Refresh stale context incrementally instead of repeatedly exploring the codebase.
-- Apply context budgets, dependency-aware skill selection and targeted source retrieval.
-- Benchmark token usage, routing accuracy and cost per successful task.
-- Designed for Claude Code, Codex and other Agent Skills-compatible clients.
+- Offline skill ranking and dependency expansion.
+- Persistent project fingerprints and agent-maintained context.
+- Idempotent Markdown instruction injection with preview.
+- Estimated metadata token savings and labeled routing recall.
+- No Python packages or application runtime dependencies.
 
 ## Usage
 
-Run the installation command from your project directory, then ask your agent:
+Ask your agent to initialize SkillRouter, or run the bundled CLI (Python 3.9+). From a clone, use:
 
-> Initialize SkillRouter in this repository. Preserve existing application code and documentation.
+```bash
+python3 skills/skillrouter/scripts/skillrouter.py index --skills .agents/skills
+python3 skills/skillrouter/scripts/skillrouter.py route 'improve character animation'
+python3 skills/skillrouter/scripts/skillrouter.py inject
+python3 skills/skillrouter/scripts/skillrouter.py inject --apply
+python3 skills/skillrouter/scripts/skillrouter.py refresh
+```
 
-## Status
+For installed skills, substitute the actual installed script path. Use `--project PATH` before a command to target another repository. Repeat `--skills` for multiple roots. Benchmark with `benchmark dataset.json`, where the dataset is an array of objects with `query` and `expected` (skill names).
 
-V1 is a Markdown-based [agent skill](skills/skillrouter/SKILL.md). Executable routing, automatic indexing and runtime telemetry are future implementation modes. Token savings have not yet been benchmarked.
+V2 uses local lexical ranking and file fingerprints. Project summaries are agent-maintained; actual billed savings are not yet measured. Host auto-discovery is unchanged unless you configure a separate skill library. See [SKILL.md](skills/skillrouter/SKILL.md).
