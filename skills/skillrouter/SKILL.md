@@ -4,6 +4,10 @@ description: Route repository tasks to relevant skills and compact project conte
 ---
 # SkillRouter
 
+## Executable workflow (V2)
+Use Python 3.9+ and the bundled `scripts/skillrouter.py` relative to this skill directory. Run from the project root. Commands: `index --skills PATH` (repeat for multiple roots), `refresh`, `route "task"`, `inject` (preview), `inject --apply` (authorized changes only), and `benchmark DATASET.json`. Pass `--project PATH` before the command if needed. Index/refresh produce file fingerprints and skill metadata; the agent must fill verified PROJECT.md and STATE.md summaries and inspect changed paths. Routing uses offline BM25 lexical ranking, not embeddings; broaden search if uncertain. Benchmark measures estimated metadata overhead and labeled recall only; actual provider cost and task success require separate paired runs. Do not automatically move installed skills or claim host-level context savings.
+
+
 ## Mission
 Minimize total cost per successfully completed task, not merely prompt length. Preserve correctness, security, user intent, and existing repository instructions. This is an agent-executed protocol, not a pre-model runtime hook. Never claim that a file alone intercepts messages or changes provider billing.
 
